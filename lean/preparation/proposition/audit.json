@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper excludes the empty graph. Order one lies within the domain and is essential to the classification.",
+      "clause": "graph-domain",
+      "conclusion": "The universal graph binder governs both directions of the classification, including disconnected graphs.",
+      "definitions": "SimpleGraph supplies symmetric, loopless adjacency, corresponding to unordered two-element edges in §2.",
+      "dependencies": "The domain uses the Mathlib representations SimpleGraph and Fintype. It requires no external graph result.",
+      "hypotheses": "Fintype and Nonempty capture the paper domain. DecidableEq is available on a finite vertex type and adds no graph restriction.",
+      "nonvacuity": "A singleton type with its edgeless simple graph is an instance of all the quantifiers and typeclass assumptions.",
+      "quantifiers": "The target ranges over every finite nonempty vertex type and every simple graph on it, in that order.",
+      "scope_and_credit": "The finite nonempty simple undirected graph convention is Gervacio’s §2 on printed and PDF page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality guard excludes loops. If the whole vertex type is a singleton, the cut has no distinct crossing pair.",
+      "clause": "singleton-switch",
+      "conclusion": "For a singleton S, precisely the pairs joining its vertex to another vertex are toggled. All other adjacencies are preserved.",
+      "definitions": "Equal membership in S preserves adjacency for distinct endpoints. Unequal membership negates it. The vertex test calls this definition with S = {x}.",
+      "dependencies": "This definition uses set membership and SimpleGraph adjacency symmetry. Its restriction to a singleton is selected in IsVertexISS.",
+      "hypotheses": "The chosen vertex belongs to the vertex type of the input graph. No degree, connectivity or regularity condition enters the switch.",
+      "nonvacuity": "A graph on two vertices has a distinct pair whose adjacency the singleton switch toggles, so the cross-cut case is realized in the domain.",
+      "quantifiers": "For each graph and each chosen vertex, the adjacency test is applied to arbitrary pairs of vertices on the same type.",
+      "scope_and_credit": "The formula encodes the operation in Gervacio’s §2.1 on p. 3, with the general cut rule in Theorem 2.6 on p. 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an order-one graph, the switched graph equals G and the identity isomorphism witnesses the existential condition.",
+      "clause": "vertex-iss",
+      "conclusion": "IsVertexISS is true exactly when switching at that single vertex preserves the isomorphism type of G.",
+      "definitions": "Nonempty applied to the graph-isomorphism type expresses existence of an adjacency-preserving bijection. The switch uses the set containing just x.",
+      "dependencies": "The predicate uses the preceding singleton switch and the Mathlib SimpleGraph isomorphism type.",
+      "hypotheses": "The vertex x has the same vertex type as G. An isomorphism may permute the vertices, including the switched vertex.",
+      "nonvacuity": "The sole vertex of a one-vertex graph satisfies this predicate, so the existence claim has a concrete instance.",
+      "quantifiers": "For each vertex separately, existence of an isomorphism is tested from that vertex’s switched graph to the original graph.",
+      "scope_and_credit": "Gervacio defines ISS in Definition 4.1 on p. 8 and specifies the vertex-ISS specialization after Remark 4.2 on p. 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source excludes order zero and includes order one. The forward implication rules out the all-vertices property at every greater order.",
+      "clause": "necessity",
+      "conclusion": "The forward direction concludes exactly that the vertex type has cardinality one, giving necessity for the complete classification.",
+      "definitions": "IsVertexISS uses the singleton switch and graph isomorphism. Fintype.card V is the order of the graph.",
+      "dependencies": "The proposition uses only the local definitions and Mathlib. The fixed TrureTuring result supplies this proof direction when imported by Solution.lean.",
+      "hypotheses": "The forward implication assumes all vertices are vertex-ISS in the finite nonempty simple graph domain.",
+      "nonvacuity": "The forward premise is attained at order one, where switching the only vertex preserves the graph.",
+      "quantifiers": "Fix any admissible graph. The premise quantifies over every vertex and allows a separate isomorphism for each switch.",
+      "scope_and_credit": "The classification was asked by Gervacio in Problem 6.1 on p. 13. The order-one answer is furnished by the separately credited TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no distinct vertices to toggle at order one, and both the original graph and its switch are loopless.",
+      "clause": "sufficiency",
+      "conclusion": "The converse supplies sufficiency. Every graph of order one has the required property at every vertex, completing the iff.",
+      "definitions": "Cardinality one makes the vertex type a singleton. IsVertexISS again asks for an isomorphism from the singleton switch to the graph.",
+      "dependencies": "The proposition uses the same local definitions in both directions. The fixed TrureTuring result includes the converse at lines 179 through 188.",
+      "hypotheses": "The converse assumes Fintype.card V = 1 in the same graph domain. It needs no additional conditions on edges or degrees.",
+      "nonvacuity": "An edgeless graph on one vertex realizes the cardinality assumption and the switch predicate.",
+      "quantifiers": "The converse works for any graph of order one and concludes the switch property for every vertex of that graph.",
+      "scope_and_credit": "The converse is part of the complete classification requested by Gervacio. TrureTuring supplies the proof and the statement of the class.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c33fc895490423a598e264f3b23627853e01181817dbb98d1155f6491fdc5eae",
+  "repository": "lean4human/L4H-20261210-043412-8251-vertex-identity-seidel-switches",
+  "reviewer_operation": "site-review-DYHhJlNNGKtELsFK-T9xjG2XBK7WtWR-1yDCOCNFByw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 6.1 requests a full classification for the property that every vertex is a vertex-ISS. The review covers the nonempty finite simple graph domain from §2, all adjacencies of the singleton switch from §2.1, the graph isomorphism in Definition 4.1 and its singleton specialization after Remark 4.2, and both directions of the proposed characterization. The paper cites Lemma 4.4 as a necessary restriction and asks for the complete classification in the same paragraph. The frozen target encodes the one-vertex answer proved by the separate TrureTuring declaration. The questions in Problems 6.2, 6.3 and 6.4 have separate statements and domains.",
+  "source_digest": "741781fc4915c4a6647c16e9a95f4719f3de7156a02187406c5fee283ddadc6b",
+  "target_id": "proposition"
+}
