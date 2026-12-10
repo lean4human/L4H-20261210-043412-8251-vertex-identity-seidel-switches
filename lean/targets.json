@@ -24,6 +24,30 @@
           "value": "这一刻画确定了哪些图能在每个顶点分别切换时都保持同构类型。"
         }
       },
+      "review": {
+        "boundary_cases": "The source excludes the empty vertex set. A one-vertex graph has no distinct pair to toggle, so its switch is the same graph and the identity isomorphism witnesses the property.",
+        "correspondence": {
+          "conclusion": "The complete characterization is expressed as a biconditional between the all-vertices predicate and vertex-set cardinality one.",
+          "correspondence": "The Lean graph binder, singleton adjacency switch, existence of an isomorphism and biconditional directly encode the definitions and the proposed full answer in the frozen manuscript.",
+          "definitions": "Section 2 and §2.1 describe the graph domain and singleton switch. Definition 4.1 and the paragraph after Remark 4.2 specify the required isomorphism and the vertex specialization.",
+          "hypotheses": "The graph is finite, nonempty, simple and undirected. In the forward direction every vertex must be a vertex-ISS. The converse assumes the graph has one vertex.",
+          "reviewer": "site-review-DYHhJlNNGKtELsFK-T9xjG2XBK7WtWR-1yDCOCNFByw",
+          "scope": "The review covers the complete Problem 6.1 classification. Problems 6.2 through 6.4 ask separately about ISS group orders, automorphisms and extensions to signed or weighted graphs.",
+          "source_statement": "Problem 6.1 on printed and PDF page 13 asks for a complete characterization of graphs for which every vertex is a vertex-ISS."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the switch and the predicate locally. The proposed proof imports the fixed TrureTuring result separately.",
+        "domains": "V ranges over finite nonempty types with decidable equality. G ranges over all SimpleGraph V, which gives precisely the undirected loopless graphs of the paper domain.",
+        "evidence": {
+          "audit_sha256": "298f0e613460847a020462032a27942201d537eaeb780580fa03f931a8b0ea06",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c33fc895490423a598e264f3b23627853e01181817dbb98d1155f6491fdc5eae"
+        },
+        "nonvacuity": "An edgeless graph on a singleton type meets the domain and both sides of the biconditional. Graphs on two vertices also lie in the quantified domain.",
+        "preparer": "site-publication-2e58e092afbc37d92799e634792f9493705d4b60",
+        "reviewer": "site-review-DYHhJlNNGKtELsFK-T9xjG2XBK7WtWR-1yDCOCNFByw",
+        "source_sha256": "741781fc4915c4a6647c16e9a95f4719f3de7156a02187406c5fee283ddadc6b",
+        "target_digest": "7a7d48786b8fb3ae3e23a935833212a902595f1d1a3a10bed0ead849de79ac3f"
+      },
       "source": {
         "authors": [
           "Severino V. Gervacio"
@@ -34,7 +58,7 @@
         "revision": "2e58e092afbc37d92799e634792f9493705d4b60",
         "sha256": "741781fc4915c4a6647c16e9a95f4719f3de7156a02187406c5fee283ddadc6b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7a7d48786b8fb3ae3e23a935833212a902595f1d1a3a10bed0ead849de79ac3f"
     }
   }
