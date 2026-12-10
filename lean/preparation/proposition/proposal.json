@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple undirected graph with a nonempty vertex set $V(G)$.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $v\\in V(G)$, write $v(G)$ for the graph on $V(G)$ obtained by toggling adjacency between $v$ and each other vertex and keeping every other adjacency unchanged.",
+      "id": "singleton-switch",
+      "lean_fragment": "Adj x y := x ≠ y ∧ (G.Adj x y ↔ (x ∈ S ↔ y ∈ S))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertex $v$ is a vertex-ISS if $v(G)\\cong G$.",
+      "id": "vertex-iss",
+      "lean_fragment": "Nonempty (GervacioVertexIdentitySwitches.seidelSwitch G {x} ≃g G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Characterize the graphs $G$ for which every vertex is a vertex-ISS. Prove that these are exactly the graphs with $|V(G)|=1$.",
+      "id": "necessity",
+      "lean_fragment": "(∀ x, GervacioVertexIdentitySwitches.IsVertexISS G x) ↔ Fintype.card V = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Characterize the graphs $G$ for which every vertex is a vertex-ISS. Prove that these are exactly the graphs with $|V(G)|=1$.",
+      "id": "sufficiency",
+      "lean_fragment": "(∀ x, GervacioVertexIdentitySwitches.IsVertexISS G x) ↔ Fintype.card V = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2e58e092afbc37d92799e634792f9493705d4b60",
+  "reading": {
+    "en": {
+      "contribution": "For every finite nonempty simple graph, all singleton switches preserve its isomorphism type exactly when the graph has one vertex.",
+      "credit": "Severino V. Gervacio posed the classification in Problem 6.1. The fixed TrureTuring declaration supplies both directions of the answer.",
+      "motivation": "Gervacio asks which graphs retain their isomorphism type when switched at each vertex separately.",
+      "statement": "Characterize the graphs $G$ for which every vertex is a vertex-ISS. Prove that these are exactly the graphs with $|V(G)|=1$.",
+      "title": "Graphs with Every Vertex an Identity Seidel Switch (Gervacio, Problem 6.1)"
+    },
+    "zh": {
+      "contribution": "有限非空无向简单图的每个顶点都是顶点恒等 Seidel 切换，当且仅当该图恰有一个顶点。",
+      "credit": "Severino V. Gervacio 在问题 6.1 提出刻画问题。固定版本的 TrureTuring 声明给出单顶点刻画的双向证明。",
+      "motivation": "Gervacio 问哪些图在每个顶点分别做单点 Seidel 切换时都保持同构类型。",
+      "statement": "刻画每个顶点都是顶点恒等 Seidel 切换的图 $G$。证明这些图恰好是满足 $|V(G)|=1$ 的图。",
+      "title": "每个顶点都给出恒等 Seidel 切换的图（Gervacio 问题 6.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-043412-8251-vertex-identity-seidel-switches",
+  "review_scope": {
+    "boundary_cases": "The source excludes the empty vertex set. A one-vertex graph has no distinct pair to toggle, so its switch is the same graph and the identity isomorphism witnesses the property.",
+    "correspondence": {
+      "conclusion": "The complete characterization is expressed as a biconditional between the all-vertices predicate and vertex-set cardinality one.",
+      "correspondence": "The Lean graph binder, singleton adjacency switch, existence of an isomorphism and biconditional directly encode the definitions and the proposed full answer in the frozen manuscript.",
+      "definitions": "Section 2 and §2.1 describe the graph domain and singleton switch. Definition 4.1 and the paragraph after Remark 4.2 specify the required isomorphism and the vertex specialization.",
+      "hypotheses": "The graph is finite, nonempty, simple and undirected. In the forward direction every vertex must be a vertex-ISS. The converse assumes the graph has one vertex.",
+      "reviewer": "site-review-DYHhJlNNGKtELsFK-T9xjG2XBK7WtWR-1yDCOCNFByw",
+      "scope": "The review covers the complete Problem 6.1 classification. Problems 6.2 through 6.4 ask separately about ISS group orders, automorphisms and extensions to signed or weighted graphs.",
+      "source_statement": "Problem 6.1 on printed and PDF page 13 asks for a complete characterization of graphs for which every vertex is a vertex-ISS."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the switch and the predicate locally. The proposed proof imports the fixed TrureTuring result separately.",
+    "domains": "V ranges over finite nonempty types with decidable equality. G ranges over all SimpleGraph V, which gives precisely the undirected loopless graphs of the paper domain.",
+    "nonvacuity": "An edgeless graph on a singleton type meets the domain and both sides of the biconditional. Graphs on two vertices also lie in the quantified domain.",
+    "preparer": "site-publication-2e58e092afbc37d92799e634792f9493705d4b60",
+    "reviewer": "site-review-DYHhJlNNGKtELsFK-T9xjG2XBK7WtWR-1yDCOCNFByw",
+    "source_sha256": "741781fc4915c4a6647c16e9a95f4719f3de7156a02187406c5fee283ddadc6b",
+    "target_digest": "7a7d48786b8fb3ae3e23a935833212a902595f1d1a3a10bed0ead849de79ac3f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Severino V. Gervacio"
+    ],
+    "locator": "§6, Problem 6.1, printed p. 13 and PDF p. 13.",
+    "path": "README.md",
+    "prior_credit": "Gervacio posed the classification in Problem 6.1. The cited TrureTuring declaration proves both directions of the one-vertex characterization for arbitrary nonempty finite simple graphs.",
+    "revision": "2e58e092afbc37d92799e634792f9493705d4b60",
+    "sha256": "741781fc4915c4a6647c16e9a95f4719f3de7156a02187406c5fee283ddadc6b"
+  },
+  "source_digest": "741781fc4915c4a6647c16e9a95f4719f3de7156a02187406c5fee283ddadc6b",
+  "sources": {
+    "README.md": {
+      "sha256": "741781fc4915c4a6647c16e9a95f4719f3de7156a02187406c5fee283ddadc6b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\n\ndef GervacioVertexIdentitySwitches.seidelSwitch {V : Type}\n    (G : SimpleGraph V) (S : Set V) : SimpleGraph V where\n  Adj x y := x ≠ y ∧ (G.Adj x y ↔ (x ∈ S ↔ y ∈ S))\n  symm := ⟨fun x y h => ⟨h.1.symm, (G.adj_comm y x).trans (h.2.trans Iff.comm)⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\ndef GervacioVertexIdentitySwitches.IsVertexISS {V : Type}\n    (G : SimpleGraph V) (x : V) : Prop :=\n  Nonempty (GervacioVertexIdentitySwitches.seidelSwitch G {x} ≃g G)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V),\n    (∀ x, GervacioVertexIdentitySwitches.IsVertexISS G x) ↔ Fintype.card V = 1\n",
+    "state": "preparing",
+    "target_digest": "7a7d48786b8fb3ae3e23a935833212a902595f1d1a3a10bed0ead849de79ac3f"
+  },
+  "target_id": "proposition"
+}
