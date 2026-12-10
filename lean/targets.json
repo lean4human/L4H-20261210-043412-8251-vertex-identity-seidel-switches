@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-043412-8251-vertex-identity-seidel-switches",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Characterize the graphs $G$ for which every vertex is a vertex-ISS. Prove that these are exactly the graphs with $|V(G)|=1$.",
+          "title": "Graphs with Every Vertex an Identity Seidel Switch (Gervacio, Problem 6.1)",
+          "value": "The classification shows when invariance under individual vertex switches can hold simultaneously at every vertex."
+        },
+        "zh": {
+          "statement": "刻画每个顶点都是顶点恒等 Seidel 切换的图 $G$。证明这些图恰好是满足 $|V(G)|=1$ 的图。",
+          "title": "每个顶点都给出恒等 Seidel 切换的图（Gervacio 问题 6.1）",
+          "value": "这一刻画确定了哪些图能在每个顶点分别切换时都保持同构类型。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Severino V. Gervacio"
+        ],
+        "locator": "§6, Problem 6.1, printed p. 13 and PDF p. 13.",
+        "path": "README.md",
+        "prior_credit": "Gervacio posed the classification in Problem 6.1. The cited TrureTuring declaration proves both directions of the one-vertex characterization for arbitrary nonempty finite simple graphs.",
+        "revision": "2e58e092afbc37d92799e634792f9493705d4b60",
+        "sha256": "741781fc4915c4a6647c16e9a95f4719f3de7156a02187406c5fee283ddadc6b"
+      },
+      "state": "preparing",
+      "target_digest": "7a7d48786b8fb3ae3e23a935833212a902595f1d1a3a10bed0ead849de79ac3f"
+    }
+  }
 }
